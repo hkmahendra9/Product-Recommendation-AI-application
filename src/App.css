@@ -1,0 +1,786 @@
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid #8062ad;
+  outline-offset: 2px;
+}
+
+/* ==============================
+   MAIN APP LAYOUT
+============================== */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  background: #f3eff9;
+  padding: 25px;
+  gap: 15px;
+}
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: white;
+  padding: 12px;
+}
+
+.new-chat {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #d8c6f3;
+  border: none;
+  padding: 12px;
+  text-align: left;
+}
+
+.new-chat img {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+}
+
+.new-chat span:last-child {
+  margin-left: auto;
+}
+
+.history-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background: #d8c6f3;
+  border: none;
+}
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f1edf7;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+}
+
+.header h1 {
+  font-size: 22px;
+  color: #927eb7;
+  margin: 0;
+}
+
+.theme-button {
+  border: none;
+  background: transparent;
+  padding: 8px;
+}
+
+/* ==============================
+   CHAT AREA
+============================== */
+
+.chat-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  min-width: 0;
+}
+
+.welcome-section {
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+}
+
+.welcome-section h2 {
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+.bot-image {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+/* ==============================
+   PRODUCT CARDS
+============================== */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.product-card {
+  background: white;
+  border: none;
+  padding: 20px;
+  text-align: left;
+  min-height: 75px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.product-card:hover {
+  background: #e5d9f5;
+}
+
+.product-card strong {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.product-card small {
+  color: #999;
+}
+
+/* ==============================
+   CHAT INPUT
+============================== */
+
+.input-section {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+}
+
+.input-section input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #d8c6f3;
+  outline: none;
+}
+
+.input-section button {
+  background: #d8c6f3;
+  border: none;
+  padding: 12px 20px;
+}
+
+/* ==============================
+   CHAT MESSAGES
+============================== */
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.message-card {
+  flex: 1;
+  min-width: 0;
+  background: white;
+  color: #222;
+  padding: 15px;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px #00000010;
+  overflow-wrap: anywhere;
+}
+
+.message-card strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.message-card p {
+  margin-bottom: 0;
+  white-space: pre-wrap;
+}
+
+/* ==============================
+   RESPONSE FEEDBACK
+============================== */
+
+.response-feedback {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.message-row:hover .response-feedback {
+  opacity: 1;
+}
+
+.response-feedback button {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.response-feedback button:hover {
+  transform: scale(1.15);
+}
+
+.feedback-status {
+  color: #388e3c;
+  font-size: 12px;
+}
+
+/* ==============================
+   FEEDBACK MODAL
+============================== */
+
+.feedback-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 15px;
+}
+
+.feedback-modal {
+  position: relative;
+  background: #fff;
+  width: 100%;
+  max-width: 490px;
+  padding: 25px;
+  border-radius: 8px;
+  color: #222;
+}
+
+.feedback-modal h3 {
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+.close-modal {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+}
+
+.star-rating {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.star-rating button {
+  border: none;
+  background: transparent;
+  font-size: 30px;
+  color: #ccc;
+  cursor: pointer;
+}
+
+.star-rating button.active {
+  color: #f5a623;
+}
+
+.feedback-modal textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px;
+  resize: vertical;
+  border: 1px solid #ddd;
+  margin-bottom: 15px;
+  font-family: Arial, sans-serif;
+}
+
+.feedback-submit {
+  display: block;
+  margin-left: auto;
+  padding: 10px 20px;
+  background: #d8c6f3;
+  border: none;
+  cursor: pointer;
+}
+
+/* ==============================
+   OVERALL CONVERSATION FEEDBACK
+============================== */
+
+.overall-feedback {
+  background: white;
+  padding: 22px;
+  margin-top: 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.overall-feedback h3 {
+  font-size: 18px;
+}
+
+.overall-feedback p {
+  color: #777;
+  font-size: 14px;
+}
+
+.overall-feedback h4 {
+  margin-bottom: 10px;
+}
+
+.overall-stars {
+  display: flex;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.overall-stars button {
+  background: transparent;
+  border: none;
+  font-size: 30px;
+  color: #ccc;
+  cursor: pointer;
+}
+
+.overall-stars button.active {
+  color: #f5a623;
+}
+
+.overall-feedback textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  resize: vertical;
+  font-family: Arial, sans-serif;
+}
+
+.overall-submit {
+  display: block;
+  margin: 15px 0 0 auto;
+  padding: 11px 20px;
+  background: #d8c6f3;
+  border: none;
+  cursor: pointer;
+}
+
+/* ==============================
+   HISTORY PAGE
+============================== */
+
+.history-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 25px;
+  overflow-y: auto;
+}
+
+.history-page h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.history-filter {
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-filter select {
+  width: 160px;
+  padding: 10px;
+  border: 1px solid #d8c6f3;
+  background: white;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.history-card {
+  background: white;
+  padding: 18px;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px #00000010;
+  overflow-wrap: anywhere;
+}
+
+.history-card h3 {
+  margin-bottom: 5px;
+}
+
+.history-card small {
+  color: #888;
+}
+
+.history-message {
+  background: #f3eff9;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 4px;
+}
+
+.history-message p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 0;
+}
+
+.history-response-feedback {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 4px;
+  background: #e8f5e9;
+  color: #245c32;
+}
+
+/* ==============================
+   DARK THEME
+============================== */
+
+.app.dark {
+  background: #171521;
+  color: #f5f5f5;
+}
+
+.app.dark .sidebar,
+.app.dark .main-content {
+  background: #242131;
+  color: #f5f5f5;
+}
+
+.app.dark .header h1 {
+  color: #c6a8ff;
+}
+
+.app.dark .welcome-section h2 {
+  color: #f5f5f5;
+}
+
+.app.dark .product-card,
+.app.dark .message-card,
+.app.dark .overall-feedback {
+  background: #353044;
+  color: #f5f5f5;
+}
+
+.app.dark .product-card small,
+.app.dark .overall-feedback p {
+  color: #c4c0ce;
+}
+
+.app.dark .product-card:hover {
+  background: #4a405e;
+}
+
+.app.dark .input-section input {
+  background: #353044;
+  color: white;
+  border-color: #76658f;
+}
+
+.app.dark .input-section input::placeholder {
+  color: #c4c0ce;
+}
+
+.app.dark .theme-button {
+  color: white;
+}
+
+.app.dark .history-button,
+.app.dark .new-chat,
+.app.dark .input-section button,
+.app.dark .overall-submit,
+.app.dark .feedback-submit {
+  background: #8062ad;
+  color: white;
+}
+
+.app.dark .feedback-modal {
+  background: #353044;
+  color: #f5f5f5;
+}
+
+.app.dark .feedback-modal textarea {
+  background: #242131;
+  color: white;
+  border-color: #76658f;
+}
+
+.app.dark .feedback-modal textarea::placeholder {
+  color: #c4c0ce;
+}
+
+.app.dark .close-modal {
+  color: white;
+}
+
+.app.dark .history-response-feedback {
+  background: #244b38;
+  color: white;
+}
+
+/* ==============================
+   HISTORY DARK THEME
+============================== */
+
+.history-page.dark {
+  min-height: 100vh;
+  background: #171521;
+  color: #f5f5f5;
+}
+
+.history-page.dark .history-card {
+  background: #353044;
+  color: #f5f5f5;
+}
+
+.history-page.dark .history-message {
+  background: #242131;
+  color: #f5f5f5;
+}
+
+.history-page.dark .history-filter select {
+  background: #353044;
+  color: white;
+  border-color: #76658f;
+}
+
+.history-page.dark .history-card small {
+  color: #c4c0ce;
+}
+
+/* ==============================
+   INPUT FOCUS STATES
+============================== */
+
+.input-section input:focus,
+.feedback-modal textarea:focus,
+.overall-feedback textarea:focus {
+  border-color: #927eb7;
+  outline: 1px solid #927eb7;
+}
+
+/* ==============================
+   RESPONSIVE TABLET & MOBILE
+============================== */
+
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    flex-shrink: 0;
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .sidebar > button {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .new-chat {
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .new-chat img {
+    width: 25px;
+    height: 25px;
+  }
+
+  .main-content {
+    width: 100%;
+    min-height: calc(100vh - 60px);
+  }
+
+  .header {
+    padding: 10px;
+  }
+
+  .header h1 {
+    font-size: 17px;
+  }
+
+  .chat-container {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .input-section {
+    padding: 8px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .input-section input {
+    flex-basis: 100%;
+  }
+
+  .input-section button {
+    padding: 10px;
+  }
+
+  .avatar {
+    width: 35px;
+    height: 35px;
+  }
+
+  .message-card {
+    padding: 12px;
+  }
+
+  .response-feedback {
+    opacity: 1;
+  }
+
+  .history-page {
+    padding: 12px;
+  }
+
+  .history-filter select {
+    width: 100%;
+  }
+
+  .feedback-modal {
+    padding: 20px;
+  }
+
+  .overall-feedback {
+    padding: 15px;
+  }
+}
+
+/* ==============================
+   SMALL MOBILE SCREENS
+============================== */
+
+@media (max-width: 400px) {
+  .header h1 {
+    font-size: 15px;
+  }
+
+  .new-chat {
+    font-size: 12px;
+  }
+
+  .new-chat img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .sidebar {
+    gap: 5px;
+  }
+
+  .product-card {
+    padding: 15px;
+  }
+
+  .message-row {
+    gap: 7px;
+  }
+
+  .avatar {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ==============================
+   TOUCH DEVICE FEEDBACK
+============================== */
+
+@media (hover: none) {
+  .response-feedback {
+    opacity: 1;
+  }
+}
+
+
+/* SIDEBAR NAVIGATION LINKS */
+
+.new-chat,
+.history-button {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+
+.history-button {
+  justify-content: center;
+}
+
+.app.dark .new-chat,
+.app.dark .history-button {
+  color: white;
+}
+
